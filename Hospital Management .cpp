@@ -4,7 +4,7 @@
 #include <limits>
 using namespace std;
 
-// Patient structure
+
 struct Patient
 {
     int id;
@@ -16,20 +16,20 @@ struct Patient
     Patient* hashNext;
 };
 
-// Global variables
+
 Patient* head = NULL;
 
 const int SIZE = 10;
 
 Patient* hashTable[SIZE] = {NULL};
 
-// Hash function
+
 int hashFunction(int id)
 {
     return id % SIZE;
 }
 
-// Register Patient
+
 void registerPatient()
 {
     Patient* p = new Patient;
@@ -46,7 +46,7 @@ void registerPatient()
 
     int index = hashFunction(p->id);
 
-    // Check duplicate ID
+    
     Patient* temp = hashTable[index];
 
     while (temp != NULL)
@@ -74,18 +74,18 @@ void registerPatient()
     cout << "Enter Disease: ";
     getline(cin, p->disease);
 
-    // Insert into linked list
+    
     p->next = head;
     head = p;
 
-    // Insert into hash table
+    
     p->hashNext = hashTable[index];
     hashTable[index] = p;
 
     cout << "\nPatient Registered Successfully!\n";
 }
 
-// Search Patient
+
 void searchPatient()
 {
     int id;
@@ -117,7 +117,7 @@ void searchPatient()
     cout << "\nPATIENT NOT FOUND!\n";
 }
 
-// Display All Patients
+
 void displayPatient()
 {
     Patient* temp = head;
@@ -141,7 +141,7 @@ void displayPatient()
     }
 }
 
-// Main function
+
 int main()
 {
     int choice;
@@ -182,7 +182,7 @@ int main()
 
     } while (choice != 4);
 
-    // Free allocated memory
+   
     while (head != NULL)
     {
         Patient* temp = head;
